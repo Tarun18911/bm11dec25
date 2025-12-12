@@ -1,0 +1,131 @@
+<html>
+	<head>
+		<title>Manage Friends</title>
+		<style>
+			*{
+    font-size:45px;
+    text-align:center;
+    font-family:Calibri;
+}
+
+/* Background */
+body{
+    background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding-top:30px;       /* balanced spacing */
+}
+
+/* Title */
+h1{
+    color:#4a148c;
+    margin-bottom:20px;     /* perfect spacing */
+    text-shadow:2px 2px 6px rgba(0,0,0,0.2);
+    animation: fadeIn 1s ease-out;
+}
+
+/* Button Row */
+form{
+    display:flex;
+    gap:20px;               /* spacing between buttons */
+    margin-top:10px;
+}
+
+/* Buttons */
+input[type="submit"]{
+    padding:12px 25px;
+    background:#6a1b9a;
+    color:white;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 6px 18px rgba(0,0,0,0.2);
+}
+
+/* Hover effect */
+input[type="submit"]:hover{
+    transform:scale(1.12);
+    background:#8e24aa;
+}
+
+/* Pressed effect */
+input[type="submit"]:active{
+    transform:scale(0.96);
+}
+
+/* Output Box */
+#msg{
+    margin-top:25px;        /* balanced */
+    padding:15px 20px;
+    font-size:40px;
+    background:white;
+    min-width:60%;
+    border-radius:12px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.15);
+    animation: pop 0.4s ease;
+}
+
+/* Fade + Pop Animations */
+@keyframes fadeIn {
+    from { opacity:0; transform:translateY(-20px); }
+    to   { opacity:1; transform:translateY(0);    }
+}
+
+@keyframes pop {
+    0%   { transform:scale(0.7); opacity:0; }
+    100% { transform:scale(1);   opacity:1; }
+}
+
+		</style>
+		<body>
+			<br/>
+			<h1>Birthday Management App</h1>
+			<br/>
+			<form onsubmit = "operation()">
+			<input type = "submit" value = "Add" />
+			<input type = "submit" value = "Remove" />
+			<input type = "submit" value = "Show" />
+			<br/><br/>
+			</form>
+			<h2 id = "msg" ></h2>
+
+		<script>
+			let friends = [];
+			function operation()
+			{
+				event.preventDefault();
+				let action = document.activeElement.value;
+				let msg = document.getElementById("msg");
+			
+				if (action === "Add")
+				{
+					let n = prompt("Enter Name to be Added ");
+
+					if (n.trim() !== "")
+						friends.push(n);
+				}
+
+				else if (action === "Remove")
+				{
+					let n = prompt("Enter name to be Removed ");
+						
+					if (n.trim() !== "")
+					{
+						let pos = friends.indexOf(n);
+						if (pos !== -1)
+							friends.splice(pos,1);
+
+						else
+							alert(n + " not found");
+					}
+				}
+
+				else if(action === "Show")
+					msg.innerHTML = friends;
+			}
+		</script>
+	</body>
+</html>
